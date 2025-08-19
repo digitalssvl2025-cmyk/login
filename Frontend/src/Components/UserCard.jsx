@@ -7,7 +7,7 @@ export default function UserCard({ user, onClick }) {
       onClick={onClick}
     >
       <img
-        src={user.picture}
+        src={user.image}
         alt="pic"
         className="w-16 h-16 rounded-full mx-auto"
       />
