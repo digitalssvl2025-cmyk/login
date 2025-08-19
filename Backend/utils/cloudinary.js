@@ -1,5 +1,5 @@
-import { v2 as cloudinary } from "cloudinary";
-import fs from "fs";
+const { v2: cloudinary } = require("cloudinary");
+const fs = require("fs");
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -16,9 +16,11 @@ const uploadOnCloudinary = async (localFilePath) => {
     console.log("file is upload on cloudinary", response.url);
     return response;
   } catch (error) {
-    fs.unlinkSync(localFilePath);
+    if (localFilePath && fs.existsSync(localFilePath)) {
+      fs.unlinkSync(localFilePath);
+    }
     return null;
   }
 };
 
-export { uploadOnCloudinary };
+module.exports = { uploadOnCloudinary };

@@ -27,9 +27,8 @@ const createUser = async (req, res) => {
     try {
       cloudinaryResult = await uploadOnCloudinary(req.file.path);
     } finally {
-      // Remove temp file after upload attempt
       const fs = require("fs");
-      if (fs.existsSync(req.file.path)) {
+      if (req.file && req.file.path && fs.existsSync(req.file.path)) {
         fs.unlinkSync(req.file.path);
       }
     }
